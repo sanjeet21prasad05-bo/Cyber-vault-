@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER VAULT // SECURITY ARCHIVE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #020503;
+            color: #d8ffd8;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ================= LOADING ================= */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+
+            background: #000;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .loaderText {
+            color: #00ff55;
+            font-size: 25px;
+            letter-spacing: 7px;
+            animation: flicker 1s infinite;
+        }
+
+        .loaderBar {
+            width: 250px;
+            height: 3px;
+            background: #222;
+            margin-top: 20px;
+        }
+
+        .loaderBar div {
+            width: 0;
+            height: 100%;
+            background: #00ff55;
+            animation: load 3s forwards;
+        }
+
+        @keyframes load {
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes flicker {
+
+            0%,
+            18%,
+            22%,
+            63%,
+            64%,
+            65%,
+            100% {
+                opacity: 1;
+            }
+
+            20%,
+            62% {
+                opacity: .2;
+            }
+        }
+
+        /* =========================================================
+   BACKGROUND
+========================================================= */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+            opacity: .13;
+            background:
+                repeating-linear-gradient(0deg,
+                    transparent 0px,
+                    transparent 3px,
+                    #00ff4415 4px);
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 20% 10%,
+                    #00ff3320,
+                    transparent 25%),
+                radial-gradient(circle at 85% 80%,
+                    #00ff3312,
+                    transparent 30%),
+                linear-gradient(120deg,
+                    #010301,
+                    #031007,
+                    #010301);
+        }
+
+        /* =========================================================
+   TOP WARNING BAR
+========================================================= */
+        .warning {
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #050a05;
+            border-bottom: 1px solid #00ff55;
+            color: #00ff55;
+            font-family: monospace;
+            font-size: 12px;
+            letter-spacing: 3px;
+            box-shadow: 0 0 20px #00ff2222;
+        }
+
+        .warning span {
+            color: #ff2222;
+            margin-right: 12px;
+        }
+
+        /* =========================================================
+   HEADER
+========================================================= */
+        header {
+            min-height: 190px;
+            padding: 35px 7% 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            border-bottom: 1px solid #0a5423;
+            background:
+                linear-gradient(90deg,
+                    #020603,
+                    #061208,
+                    #020603);
+        }
+
+        .brand-small {
+            color: #00ff55;
+            font-family: monospace;
+            font-size: 12px;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            font-size: 50px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: #eaffea;
+            text-shadow:
+                0 0 5px #00ff55,
+                0 0 15px #00ff55,
+                0 0 35px #00aa33;
+        }
+
+        .logo span {
+            color: #00ff55;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            color: #759879;
+            font-family: monospace;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        /* =========================================================
+   HEADER STATUS
+========================================================= */
+        .status-panel {
+            min-width: 280px;
+            padding: 18px;
+            border: 1px solid #116b30;
+            background: #020702;
+            box-shadow:
+                inset 0 0 20px #00ff1110,
+                0 0 20px #00ff1110;
+        }
+
+        .status-line {
+            display: flex;
+            justify-content: space-between;
+            margin: 7px 0;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .online {
+            color: #00ff55;
+        }
+
+        .secure {
+            color: #8cff9f;
+        }
+
+        .danger {
+            color: #ff3030;
+        }
+
+        /* =========================================================
+   NAVIGATION
+========================================================= */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 13px;
+            background: #020602ee;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #0b682b;
+        }
+
+        nav a {
+            color: #6f9276;
+            text-decoration: none;
+            padding: 10px 16px;
+            font-family: monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            border: 1px solid transparent;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #00ff55;
+            border-color: #00ff55;
+            background: #00ff5508;
+            box-shadow: 0 0 15px #00ff2222;
+        }
+
+        /* =========================================================
+   HERO DASHBOARD
+========================================================= */
+        .hero {
+            padding: 70px 7% 50px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 35px;
+        }
+
+        .hero-box {
+            padding: 35px;
+            border: 1px solid #12652c;
+            background:
+                linear-gradient(135deg,
+                    #061008,
+                    #020502);
+
+            position: relative;
+            overflow: hidden;
+
+            box-shadow:
+                0 0 35px #00ff1110,
+                inset 0 0 40px #00ff0808;
+        }
+
+        .hero-box::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            right: -80px;
+            top: -80px;
+
+            border: 1px solid #00ff55;
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 0 20px #00ff5505,
+                0 0 0 40px #00ff5504;
+        }
+
+        .hero-code {
+            color: #00ff55;
+            font-family: monospace;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin: 18px 0;
+            color: white;
+            text-shadow: 0 0 15px #00ff55;
+        }
+
+        .hero h2 span {
+            color: #00ff55;
+        }
+
+        .hero p {
+            max-width: 800px;
+            line-height: 1.8;
+            color: #77947c;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: 1px solid #00ff55;
+            background: #001d08;
+            color: #00ff55;
+            padding: 13px 20px;
+            font-family: monospace;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #00ff55;
+            color: #001005;
+            box-shadow:
+                0 0 15px #00ff55,
+                0 0 40px #00ff3333;
+        }
+
+        /* =========================================================
+   TERMINAL
+========================================================= */
+        .terminal {
+            background: #010301;
+            border: 1px solid #155c2b;
+            font-family: monospace;
+            overflow: hidden;
+        }
+
+        .terminal-head {
+            padding: 12px 15px;
+            background: #071007;
+            border-bottom: 1px solid #10451f;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .circle {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #555;
+        }
+
+        .circle.red {
+            background: #ff3333;
+        }
+
+        .circle.yellow {
+            background: #ffd633;
+        }
+
+        .circle.green {
+            background: #00ff55;
+        }
+
+        .terminal-body {
+            padding: 20px;
+            color: #63a96f;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .terminal-body .green {
+            color: #00ff55;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 7px;
+            height: 14px;
+            background: #00ff55;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* =========================================================
+   SECTION
+========================================================= */
+        section {
+            padding: 70px 7%;
+            border-top: 1px solid #063a18;
+        }
+
+        .section-code {
+            color: #00ff55;
+            font-family: monospace;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        .section-title {
+            margin: 12px 0 10px;
+            color: white;
+            font-size: 35px;
+            letter-spacing: 2px;
+        }
+
+        .section-title span {
+            color: #00ff55;
+        }
+
+        .section-desc {
+            color: #66816b;
+            max-width: 850px;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+   SEARCH
+========================================================= */
+        .tools-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin: 35px 0 25px;
+            flex-wrap: wrap;
+        }
+
+        .search {
+            width: 330px;
+            max-width: 100%;
+            padding: 14px 17px;
+            background: #020602;
+            color: #00ff55;
+            border: 1px solid #12652c;
+            outline: none;
+            font-family: monospace;
+        }
+
+        .search:focus {
+            border-color: #00ff55;
+            box-shadow: 0 0 15px #00ff2222;
+        }
+
+        .filters {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .filter {
+            padding: 10px 14px;
+
+            background: #030803;
+            color: #6e9274;
+            border: 1px solid #154d25;
+            cursor: pointer;
+            font-family: monospace;
+            font-size: 11px;
+        }
+
+        .filter.active,
+        .filter:hover {
+            color: #00ff55;
+            border-color: #00ff55;
+        }
+
+        /* =========================================================
+   TOOL GRID
+========================================================= */
+        .tool-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        /* =========================================================
+   TOOL CARD
+========================================================= */
+        .tool-card {
+            position: relative;
+            padding: 20px;
+            background:
+                linear-gradient(145deg,
+                    #071007,
+                    #020502);
+            border: 1px solid #145a29;
+            transition: .35s;
+            overflow: hidden;
+        }
+
+        .tool-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #00ff55;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: .4s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff55;
+            box-shadow:
+                0 10px 35px #000,
+                0 0 20px #00ff1115;
+        }
+
+        .tool-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* =========================================================
+   TOOL IMAGE / ICON
+======================================================== */
+        .tool-visual {
+            height: 145px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 18px;
+            background:
+                radial-gradient(circle,
+                    #00ff5510,
+                    transparent 60%);
+            border: 1px solid #0b3a19;
+            overflow: hidden;
+        }
+
+        .cyber-icon {
+            width: 90px;
+            height: 90px;
+            border: 2px solid #00ff55;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #00ff55;
+            font-family: monospace;
+            font-size: 30px;
+            font-weight: bold;
+            box-shadow:
+                0 0 15px #00ff55,
+                inset 0 0 20px #00ff5515;
+            transform: rotate(45deg);
+        }
+
+        .cyber-icon span {
+            transform: rotate(-45deg);
+        }
+
+        /* =========================================================
+   CARD CONTENT
+========================================================= */
+        .tool-number {
+            color: #ff3030;
+            font-family: monospace;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .tool-card h3 {
+            color: #00ff55;
+            font-size: 19px;
+            margin-bottom: 7px;
+            letter-spacing: 1px;
+        }
+
+        .tool-card h4 {
+            color: #8ca88f;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .tool-card p {
+            color: #647b68;
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 62px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .tag {
+            padding: 5px 7px;
+            color: #589762;
+            border: 1px solid #123f20;
+            font-family: monospace;
+            font-size: 9px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #0b2d15;
+        }
+
+        .lock {
+            color: #00ff55;
+            font-family: monospace;
+            font-size: 11px;
+        }
+
+        .bookmark {
+            border: 1px solid #17552a;
+            background: none;
+            color: #65906c;
+            padding: 7px 10px;
+            cursor: pointer;
+        }
+
+        .bookmark:hover,
+        .bookmark.saved {
+            color: #00ff55;
+            border-color: #00ff55;
+        }
+
+        /* =========================================================
+   AI CARDS
+========================================================= */
+        .ai-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 35px;
+        }
+
+        .ai-card {
+            min-height: 125px;
+            padding: 18px;
+            display: grid;
+            grid-template-columns: 55px 1fr 35px;
+            align-items: center;
+            gap: 15px;
+            background: #030703;
+            border: 1px solid #123e20;
+            transition: .3s;
+        }
+
+        .ai-card:hover {
+            border-color: #00ff55;
+            background: #061006;
+            transform: translateX(4px);
+        }
+
+        .ai-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid #00ff55;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #00ff55;
+            font-family: monospace;
+            font-size: 18px;
+            box-shadow: 0 0 15px #00ff2215;
+        }
+
+        .ai-number {
+            color: #ff3333;
+            font-family: monospace;
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .ai-card h3 {
+            color: #00ff55;
+            font-size: 14px;
+        }
+
+        .ai-card p {
+            color: #66816b;
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .ai-lock {
+            color: #00ff55;
+            font-size: 17px;
+        }
+
+        /* =========================================================
+   STATISTICS
+========================================================= */
+        .stats {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-top: 35px;
+        }
+
+        .stat {
+            padding: 25px;
+            border: 1px solid #104820;
+            background: #030703;
+            text-align: center;
+        }
+
+        .stat-number {
+            color: #00ff55;
+            font-size: 32px;
+            font-family: monospace;
+            text-shadow: 0 0 12px #00ff55;
+        }
+
+        .stat-label {
+            color: #617b66;
+            font-family: monospace;
+            font-size: 10px;
+            margin-top: 7px;
+            letter-spacing: 1px;
+        }
+
+        /* =========================================================
+   BOOKMARK PANEL
+========================================================= */
+        .bookmark-panel {
+            margin-top: 30px;
+            padding: 25px;
+            background: #020602;
+            border: 1px solid #104820;
+        }
+
+        .bookmark-panel h3 {
+            color: #00ff55;
+            font-family: monospace;
+            margin-bottom: 15px;
+        }
+
+        #savedList {
+            color: #648269;
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        /* =========================================================
+   FOOTER
+========================================================= */
+        footer {
+            padding: 50px 7%;
+            text-align: center;
+            background: #010201;
+            border-top: 1px solid #0a4a20;
+        }
+
+        footer h2 {
+            color: #00ff55;
+            font-family: monospace;
+            letter-spacing: 4px;
+        }
+
+        footer p {
+            margin-top: 12px;
+            color: #405744;
+            font-size: 11px;
+            font-family: monospace;
+        }
+
+        /* =========================================================
+   RESPONSIVE
+========================================================= */
+
+        @media(max-width:800px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .status-panel {
+                width: 100%;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 34px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:500px) {
+            section {
+                padding: 50px 5%;
+            }
+
+            header {
+                padding: 30px 5%;
+            }
+
+            .search {
+                width: 100%;
+            }
+
+            .tools-top {
+                display: block;
+            }
+
+            .filters {
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- LOADING -->
+    <div id="loading">
+        <div class="loaderText">
+            LOADING...
+        </div>
+        <div class="loaderBar">
+            <div></div>
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+     WARNING
+===================================================== -->
+
+    <div class="warning">
+        <span>●</span>
+        CYBER SECUR ARCHIVE // HEIGH SECURITY // 246514
+    </div>
+
+
+    <!-- =====================================================
+     HEADER
+===================================================== -->
+
+    <header>
+
+        <div>
+
+            <div class="brand-small">
+                SYSTEM ARE SET FOR SECURITY / SECURITY_OF_DATABASE
+            </div>
+
+            <div class="logo">
+                CYBER <span>VAULT</span>
+            </div>
+
+            <div class="subtitle">
+                DATA HANDLING • AI • SECURITY • RESEARCHER
+            </div>
+
+        </div>
+
+
+        <div class="status-panel">
+
+            <div class="status-line">
+                <span>SYSTEM STATUS</span>
+                <span class="online">● ONLINE</span>
+            </div>
+
+            <div class="status-line">
+                <span>DATABASE</span>
+                <span class="secure">SECURED</span>
+            </div>
+
+            <div class="status-line">
+                <span>THREAT LEVEL</span>
+                <span class="danger">LOW</span>
+            </div>
+
+            <div class="status-line">
+                <span>AGENTS</span>
+                <span class="online">ACTIVED</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+     NAV
+===================================================== -->
+
+    <nav>
+
+        <a href="#home">HOME</a>
+        <a href="#tools">SECURITY TOOLS</a>
+        <a href="#ai">SECRET AI</a>
+        <a href="#stats">STATISTICS</a>
+        <a href="#saved">BOOKMARKS</a>
+
+    </nav>
+
+
+    <!-- =====================================================
+     HERO
+===================================================== -->
+
+    <main id="home">
+
+        <section class="hero">
+
+            <div class="hero-box">
+
+                <div class="hero-code">
+                    ACCESS_GRANTED / MAIN_DATABASE
+                </div>
+
+                <h2>
+                    THE <span>CYBER</span><br>
+                    SECURITY VAULT
+                </h2>
+
+                <p>
+                    Protect computers, networks, websites, and sensitive information from cyber
+                    threats and unauthorized access. Use strong passwords and multi-factor authentication. Keep software
+                    updated and use secure networks. Never share passwords, open suspicious links, or install
+                    unauthorized software. Store sensitive data securely and maintain regular backups. Use firewalls and
+                    antivirus software. Report suspicious activities, malware, and data breaches immediately. Conduct
+                    regular security audits and cybersecurity training. Follow security guidelines and applicable laws.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button class="btn" onclick="document.getElementById('tools').scrollIntoView()">
+                        EXPLORE TOOLS
+                    </button>
+
+                    <button class="btn" onclick="document.getElementById('ai').scrollIntoView()">
+                        SECRET AI
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="terminal">
+
+                <div class="terminal-head">
+
+                    <div class="circle red"></div>
+                    <div class="circle yellow"></div>
+                    <div class="circle green"></div>
+
+                    <span style="
+                color:#55765b;
+                margin-left:10px;
+                font-family:monospace;
+                font-size:11px;
+            ">
+                        vault_terminal
+                    </span>
+
+                </div>
+
+                <div class="terminal-body">
+                    <div>
+                        <span class="green">root@cyber-vault</span>:~$
+                        initialize_archive
+                    </div>
+
+                    [<span class="green">21:42:01</span>] <span class="green">CORE</span> :: 245K :: STABLE<br>
+                    [<span class="green">21:42:02</span>] SENSOR.A :: 093 :: ACTIVE<br>
+                    [<span class="green">21:42:03</span>] <span class="green">POWER</span> :: 087.4% :: NOMINAL<br>
+                    [<span class="green">21:42:04</span>] LINK.04 :: 99.2% :: SYNC<br>
+                    [<span class="green">21:42:05</span>] OPTICAL :: 72.8% :: READY<br>
+                    [<span class="green">21:42:06</span>] <span class="green">AI.MODULE</span> :: 93.8% :: RUNNING<br>
+                    [<span class="green">21:42:07</span>] RADAR :: 05 NODES :: TRACKED<br>
+                    [<span class="green">21:42:08</span>] SECURITY :: ACTIVE :: LEVEL 04<br>
+                    [<span class="green">21:42:09</span>] ARCHIVE :: 2048 BLOCKS :: READY<br>
+                    [<span class="green">21:42:10</span>] <span class="green">CORE</span> :: PULSE DETECTED ::
+                    NORMAL<br>
+                    [<span class="green">21:42:11</span>] SYSTEM :: ALL MODULES :: NOMINAL
+
+                    <div>
+                        [<span class="green">OK</span>]
+                        Security tools loaded
+                    </div>
+
+                    <div>
+                        [<span class="green">OK</span>]
+                        AI directory loaded
+                    </div>
+
+                    <div>
+                        [<span class="green">OK</span>]
+                        Interface protection enabled
+                    </div>
+
+                    <div>
+                        [<span class="green">OK</span>]
+                        Interface security protection activated
+                    </div>
+
+                    <div>
+                        Loading security database...
+                    </div>
+
+                    <br>
+
+                    <div class="green">
+                        ACCESS LEVEL: PUBLIC DENIED
+                    </div>
+
+                    <div>
+                        root@cyber-vault:~$
+                        <span class="cursor"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+     SECURITY TOOLS
+===================================================== -->
+
+        <section id="tools">
+
+            <div class="section-code">
+                SECURITY DATABASE / 001
+            </div>
+
+            <h2 class="section-title">
+                TOP <span>SECURITY TOOLS</span>
+            </h2>
+
+            <p class="section-desc">
+                Cybersecurity tools are used to protect computers, networks, websites, and data from hackers, malware,
+                and unauthorized access. Some tools monitor networks, some identify vulnerabilities, and others detect
+                malware.
+            </p>
+
+            <p class="section-desc">
+                A visual reference collection of popular cybersecurity and
+                security-testing tools. Use these tools only on systems,
+                networks and applications you own or have explicit permission
+                to assess.
+            </p>
+
+
+            <div class="tools-top">
+
+                <input id="toolSearch" class="search" type="text" placeholder="SEARCH SECURITY TOOL..."
+                    onkeyup="searchTools()">
+
+
+                <div class="filters">
+
+                    <button class="filter active" onclick="filterTools('all',this)">
+                        ALL
+                    </button>
+
+                    <button class="filter" onclick="filterTools('network',this)">
+                        NETWORK
+                    </button>
+
+                    <button class="filter" onclick="filterTools('web',this)">
+                        WEB
+                    </button>
+
+                    <button class="filter" onclick="filterTools('wireless',this)">
+                        WIRELESS
+                    </button>
+
+                </div>
+
+            </div>
+            <div class="tool-grid" id="toolGrid">
+
+                <!-- =================================================
+            Wireshark
+        ================================================== -->
+
+                <article class="tool-card" data-name="nmap" data-category="network">
+                    <div class="tool-visual">
+                        <div class="cyber-icon" style="text-align: center;">
+                            <span>
+                                <!-- <p>◎</p> -->
+                                <h3 style=" color: #00ff55;">WIRESHARK</h3>
+
+                            </span>
+
+                        </div>
+                    </div>
+                    <div class="tool-number">
+                        01 / NETWORK
+                    </div>
+                    <h3>WIRESHARK</h3>
+                    <h4>Network Discovery & Security Auditing</h4>
+                    <p>
+                        Wireshark is a network analysis tool that captures and examines network packets. It helps
+                        security professionals understand network traffic, troubleshoot problems, and investigate
+                        suspicious communication.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">RECON</span>
+                        <span class="tag">NETWORK</span>
+                        <span class="tag">SCANNING</span>
+                    </div>
+                    <div class="card-bottom">
+                        <span class="lock">
+                            ● AVAILABLE
+                        </span>
+                        <button class="bookmark" onclick="saveTool('NMAP',this)">
+                            ☆ SAVE
+                        </button>
+                    </div>
+                </article>
+
+
+                <!-- =================================================
+             NMAP
+        ================================================== -->
+
+                <article class="tool-card" data-name="nmap" data-category="network">
+
+                    <div class="tool-visual">
+
+                        <div class="cyber-icon" style="text-align: center;">
+                            <span>
+                                <!-- ◎ -->
+                                <h3 style=" color: #00ff55;">NMAP</h3>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-number">
+                        02 / NETWORK
+                    </div>
+
+                    <h3>NMAP</h3>
+
+                    <h4>Network Discovery & Security Auditing</h4>
+
+                    <p>
+                        Nmap is a network scanning tool used to discover devices, open ports, and services on a network.
+                        It helps administrators check their network and identify potential security risks.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">RECON</span>
+                        <span class="tag">NETWORK</span>
+                        <span class="tag">SCANNING</span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="lock">
+                            ● AVAILABLE
+                        </span>
+
+                        <button class="bookmark" onclick="saveTool('NMAP',this)">
+                            ☆ SAVE
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- =================================================
+             METASPLOIT
+        ================================================== -->
+
+                <article class="tool-card" data-name="metasploit" data-category="network">
+
+                    <div class="tool-visual">
+
+                        <div class="cyber-icon" style="text-align: center;">
+                            <span>
+                                <h3 style=" color: #00ff55;">METASPLOIT</h3>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-number">
+                        03 / FRAMEWORK
+                    </div>
+
+                    <h3>METASPLOIT</h3>
+
+                    <h4>Security Assessment Framework</h4>
+
+                    <p>
+                        A security framework used by authorized security teams
+                        to validate vulnerabilities and conduct assessments.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">SECURITY</span>
+                        <span class="tag">ASSESSMENT</span>
+                        <span class="tag">RESEARCH</span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="lock">
+                            ● AVAILABLE
+                        </span>
+
+                        <button class="bookmark" onclick="saveTool('METASPLOIT',this)">
+                            ☆ SAVE
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- =================================================
+             BURP SUITE
+        ================================================== -->
+
+                <article class="tool-card" data-name="burp suite" data-category="web">
+
+                    <div class="tool-visual">
+
+                        <div class="cyber-icon" style="text-align: center;">
+                            <span>
+                                <h3 style=" color: #00ff55;">BURP SUITE</h3>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-number">
+                        04 / WEB
+                    </div>
+
+                    <h3>BURP SUITE</h3>
+
+                    <h4>Web Application Security</h4>
+
+                    <p>
+                        A web security testing platform commonly used to inspect
+                        and assess web applications in authorized environments.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">WEB</span>
+                        <span class="tag">PROXY</span>
+                        <span class="tag">SECURITY</span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="lock">
+                            ● AVAILABLE
+                        </span>
+
+                        <button class="bookmark" onclick="saveTool('BURP SUITE',this)">
+                            ☆ SAVE
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+            OWASP ZAP
+        ================================================== -->
+
+                <article class="tool-card" data-name="nmap" data-category="network">
+
+                    <div class="tool-visual">
+
+                        <div class="cyber-icon" style="text-align: center;">
+                            <span>
+                                <h3 style=" color: #00ff55;">OWASP ZAP</h3>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-number">
+                        05 / NETWORK
+                    </div>
+
+                    <h3>OWASP ZAP</h3>
+
+                    <h4>Network Discovery & Security Auditing</h4>
+
+                    <p>
+                        OWASP ZAP is a web application security scanner. It helps developers and security testers find
+                        common
+                        website vulnerabilities and improve application security. It is a useful option for beginners.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">RECON</span>
+                        <span class="tag">NETWORK</span>
+                        <span class="tag">SCANNING</span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="lock">
+                            ● AVAILABLE
+                        </span>
+
+                        <button class="bookmark" onclick="saveTool('NMAP',this)">
+                            ☆ SAVE
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+
+                <!-- =================================================
+             KALI LINUX
+        ================================================== -->
+
+                <article class="tool-card" data-name="kali linux" data-category="network">
+
+                    <div class="tool-visual">
+
+                        <div class="cyber-icon" style="text-align: center;">
+                            <span>
+                                <h3 style=" color: #00ff55;">KALI LINUX</h3>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-number">
+                        06 / PLATFORM
+                    </div>
+
+                    <h3>KALI LINUX</h3>
+
+                    <h4>Security Testing Platform</h4>
+
+                    <p>
+                        Kali Linux is a Linux-based operating system designed for cybersecurity and penetration testing.
+                        It
+                        includes many tools for network analysis, vulnerability assessment, digital forensics, and
+                        security
+                        testing.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">LINUX</span>
+                        <span class="tag">SECURITY</span>
+                        <span class="tag">PENTEST</span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="lock">
+                            ● AVAILABLE
+                        </span>
+
+                        <button class="bookmark" onclick="saveTool('KALI LINUX',this)">
+                            ☆ SAVE
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+
+                <!-- =================================================
+            Snort
+        ================================================== -->
+
+                <article class="tool-card" data-name="aircrack-ng" data-category="wireless">
+
+                    <div class="tool-visual">
+
+                        <div class="cyber-icon" style="text-align: center;">
+                            <span>
+                                <!-- ⌁ -->
+                                <h3 style=" color: #00ff55;">SNORT</h3>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-number">
+                        07 / WIRELESS
+                    </div>
+
+                    <h3>Snort</h3>
+
+                    <h4>Wi-Fi Security Assessment</h4>
+
+                    <p>
+                        Snort is a network intrusion detection and prevention tool. It examines network traffic using
+                        security
+                        rules to identify suspicious activity and potential attacks.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">WIRELESS</span>
+                        <span class="tag">MONITORING</span>
+                        <span class="tag">TESTING</span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="lock">
+                            ● AVAILABLE
+                        </span>
+
+                        <button class="bookmark" onclick="saveTool('AIRCRACK-NG',this)">
+                            ☆ SAVE
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+            Microsoft Defender
+        ================================================== -->
+
+                <article class="tool-card" data-name="nmap" data-category="network">
+
+                    <div class="tool-visual">
+
+                        <div class="cyber-icon" style="text-align: center;">
+                            <span>
+                                <h3 style=" color: #00ff55;">MICROSOFT DEFENDER</h3>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-number">
+                        08 / NETWORK
+                    </div>
+
+                    <h3>Microsoft Defender</h3>
+
+                    <h4>Network Discovery & Security Auditing</h4>
+
+                    <p>
+                        Microsoft Defender provides security features that help protect computers against viruses,
+                        malware, and
+                        other threats. Its capabilities depend on the Defender product and the user's configuration.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">RECON</span>
+                        <span class="tag">NETWORK</span>
+                        <span class="tag">SCANNING</span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="lock">
+                            ● AVAILABLE
+                        </span>
+
+                        <button class="bookmark" onclick="saveTool('NMAP',this)">
+                            ☆ SAVE
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+            OpenVAS
+        ================================================== -->
+
+                <article class="tool-card" data-name="nmap" data-category="network">
+
+                    <div class="tool-visual">
+
+                        <div class="cyber-icon" style="text-align: center;">
+                            <span>
+                                <h3 style=" color: #00ff55;">OPEN VAS</h3>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-number">
+                        09 / NETWORK
+                    </div>
+
+                    <h3>OpenVAS</h3>
+
+                    <h4>Network Discovery & Security Auditing</h4>
+
+                    <p>
+                        OpenVAS is a vulnerability scanning solution used to identify known security weaknesses in
+                        computers,
+                        servers, and network devices. It helps administrators decide which vulnerabilities need to be
+                        fixed.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">RECON</span>
+                        <span class="tag">NETWORK</span>
+                        <span class="tag">SCANNING</span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="lock">
+                            ● AVAILABLE
+                        </span>
+
+                        <button class="bookmark" onclick="saveTool('NMAP',this)">
+                            ☆ SAVE
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+            Wazuh
+        ================================================== -->
+
+                <article class="tool-card" data-name="nmap" data-category="network">
+
+                    <div class="tool-visual">
+
+                        <div class="cyber-icon" style="text-align: center;">
+                            <span>
+                                WAZUH
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-number">
+                        10 / NETWORK
+                    </div>
+
+                    <h3>Wazuh</h3>
+
+                    <h4>Network Discovery & Security Auditing</h4>
+
+                    <p>
+                        Wazuh is an open-source security monitoring platform. It collects and analyzes security logs,
+                        detects
+                        suspicious activities, and generates alerts to help organizations protect their systems.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">RECON</span>
+                        <span class="tag">NETWORK</span>
+                        <span class="tag">SCANNING</span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="lock">
+                            ● AVAILABLE
+                        </span>
+
+                        <button class="bookmark" onclick="saveTool('NMAP',this)">
+                            ☆ SAVE
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     AI SECTION
+===================================================== -->
+
+        <section id="ai">
+
+            <div class="section-code">
+                WORK DATABASE WITH AI / 002
+            </div>
+
+            <h2 class="section-title">
+                TOP <span>10 SECRET AI</span>
+            </h2>
+
+            <p class="section-desc">
+                Useful AI services presented in the same futuristic
+                security-dashboard style. This section is a visual directory,
+                not a claim that these services are secret or restricted.
+            </p>
+
+
+            <div class="ai-grid">
+
+
+                <div class="ai-card">
+
+                    <div class="ai-icon">✦</div>
+
+                    <div>
+                        <div class="ai-number">01</div>
+                        <h3>HUGGING FACE</h3>
+                        <p>AI models and machine-learning resources.</p>
+                    </div>
+
+                    <div class="ai-lock">🔒</div>
+
+                </div>
+
+
+                <div class="ai-card">
+
+                    <div class="ai-icon">P</div>
+
+                    <div>
+                        <div class="ai-number">02</div>
+                        <h3>PERPLEXITY AI</h3>
+                        <p>AI-powered research and search.</p>
+                    </div>
+
+                    <div class="ai-lock">🔒</div>
+
+                </div>
+
+
+                <div class="ai-card">
+
+                    <div class="ai-icon">△</div>
+
+                    <div>
+                        <div class="ai-number">03</div>
+                        <h3>YOU.COM</h3>
+                        <p>AI search and productivity tools.</p>
+                    </div>
+
+                    <div class="ai-lock">🔒</div>
+
+                </div>
+
+
+                <div class="ai-card">
+
+                    <div class="ai-icon">S</div>
+
+                    <div>
+                        <div class="ai-number">04</div>
+                        <h3>SYNTHESIA</h3>
+                        <p>AI video creation platform.</p>
+                    </div>
+
+                    <div class="ai-lock">🔒</div>
+
+                </div>
+
+
+                <div class="ai-card">
+
+                    <div class="ai-icon">K</div>
+
+                    <div>
+                        <div class="ai-number">05</div>
+                        <h3>KAIBER</h3>
+                        <p>Creative AI media generation.</p>
+                    </div>
+
+                    <div class="ai-lock">🔒</div>
+
+                </div>
+
+
+                <div class="ai-card">
+
+                    <div class="ai-icon">R</div>
+
+                    <div>
+                        <div class="ai-number">06</div>
+                        <h3>RECLAIM AI</h3>
+                        <p>AI scheduling and productivity.</p>
+                    </div>
+
+                    <div class="ai-lock">🔒</div>
+
+                </div>
+
+
+                <div class="ai-card">
+
+                    <div class="ai-icon">M</div>
+
+                    <div>
+                        <div class="ai-number">07</div>
+                        <h3>TOME</h3>
+                        <p>AI-assisted presentations and storytelling.</p>
+                    </div>
+
+                    <div class="ai-lock">🔒</div>
+
+                </div>
+
+
+                <div class="ai-card">
+
+                    <div class="ai-icon">O</div>
+
+                    <div>
+                        <div class="ai-number">08</div>
+                        <h3>PIXAI</h3>
+                        <p>AI art and image creation.</p>
+                    </div>
+
+                    <div class="ai-lock">🔒</div>
+
+                </div>
+
+
+                <div class="ai-card">
+
+                    <div class="ai-icon">≡</div>
+
+                    <div>
+                        <div class="ai-number">09</div>
+                        <h3>BEEHIIV AI</h3>
+                        <p>AI-assisted newsletter workflows.</p>
+                    </div>
+
+                    <div class="ai-lock">🔒</div>
+
+                </div>
+
+
+                <div class="ai-card">
+
+                    <div class="ai-icon">≋</div>
+
+                    <div>
+                        <div class="ai-number">10</div>
+                        <h3>NOISEE AI</h3>
+                        <p>AI audio and media utilities.</p>
+                    </div>
+
+                    <div class="ai-lock">🔒</div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+     STATISTICS
+===================================================== -->
+
+        <section id="stats">
+
+            <div class="section-code">
+                SYSTEM STATISTICAL DATA / 003
+            </div>
+
+            <h2 class="section-title">
+                DATABASE <span>OVERVIEW</span>
+            </h2>
+
+
+            <div class="stats">
+
+                <div class="stat">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">SECURITY TOOLS</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">AI SERVICES</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">DATABASE ENTRIES</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">DEMO INTERFACE</div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+     BOOKMARKS
+===================================================== -->
+
+        <section id="saved">
+
+            <div class="section-code">
+                USER ARCHIVE / 004
+            </div>
+
+            <h2 class="section-title">
+                SAVED <span>TOOLS</span>
+            </h2>
+
+            <div class="bookmark-panel">
+
+                <h3>
+                    ★ PERSONAL BOOKMARK DATABASE
+                </h3>
+
+                <div id="savedList">
+                    No tools saved yet.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+     FOOTER
+===================================================== -->
+
+    <footer>
+
+        <h2>
+            CYBER VAULT
+        </h2>
+
+        <p>
+            SECURITY • TECHNOLOGY • AI • RESEARCH
+        </p>
+
+        <p>
+            EDUCATIONAL DEMONSTRATION INTERFACE // 2026
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        /* ================= LOADING ================= */
+
+        window.addEventListener(
+            "load",
+            function () {
+
+                setTimeout(function () {
+
+                    document.getElementById(
+                        "loading"
+                    ).style.display = "none";
+
+                }, 3200);
+
+            });
+
+
+
+        /* =========================================================
+           SEARCH
+        ========================================================= */
+
+        function searchTools() {
+
+            const search =
+                document
+                    .getElementById("toolSearch")
+                    .value
+                    .toLowerCase();
+
+            const cards =
+                document.querySelectorAll(".tool-card");
+
+            cards.forEach(card => {
+
+                const name =
+                    card
+                        .dataset
+                        .name
+                        .toLowerCase();
+
+                if (name.includes(search)) {
+                    card.style.display = "";
+                }
+                else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        }
+
+
+        /* =========================================================
+           FILTER
+        ========================================================= */
+
+        function filterTools(category, button) {
+
+            document
+                .querySelectorAll(".filter")
+                .forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+            button.classList.add("active");
+
+            document
+                .querySelectorAll(".tool-card")
+                .forEach(card => {
+
+                    if (
+                        category === "all" ||
+                        card.dataset.category === category
+                    ) {
+                        card.style.display = "";
+                    }
+                    else {
+                        card.style.display = "none";
+                    }
+
+                });
+
+        }
+
+
+        /* =========================================================
+           BOOKMARK SYSTEM
+        ========================================================= */
+
+        let savedTools = [];
+
+
+        function saveTool(name, button) {
+
+            if (savedTools.includes(name)) {
+
+                savedTools =
+                    savedTools.filter(
+                        item => item !== name
+                    );
+
+                button.classList.remove("saved");
+                button.innerText = "☆ SAVE";
+
+            }
+
+            else {
+
+                savedTools.push(name);
+
+                button.classList.add("saved");
+                button.innerText = "★ SAVED";
+
+            }
+
+            updateBookmarks();
+
+        }
+
+
+        function updateBookmarks() {
+
+            const list =
+                document.getElementById("savedList");
+
+            if (savedTools.length === 0) {
+
+                list.innerHTML =
+                    "No tools saved yet.";
+
+                return;
+
+            }
+
+            list.innerHTML =
+                savedTools
+                    .map(
+                        (tool, index) =>
+                            `${String(index + 1).padStart(2, "0")} // ${tool}`
+                    )
+                    .join("<br>");
+
+        }
+
+
+        /* =========================================================
+           SMALL SYSTEM EFFECT
+        ========================================================= */
+
+        setInterval(function () {
+
+            const status =
+                document.querySelector(".online");
+
+            if (status) {
+
+                status.style.opacity =
+                    status.style.opacity === "0.4"
+                        ? "1"
+                        : "0.4";
+
+            }
+
+        }, 1000);
+
+    </script>
+
+
+</body>
+
+</html>
